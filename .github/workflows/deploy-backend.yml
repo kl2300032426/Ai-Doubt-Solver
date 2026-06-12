@@ -1,0 +1,35 @@
+name: Deploy Backend to Railway
+
+on:
+  push:
+    branches:
+      - main
+      - master
+    paths:
+      - 'ai-doubt-solver-server-prefilled/**'
+      - '.github/workflows/deploy-backend.yml'
+  workflow_dispatch:
+
+jobs:
+  deploy:
+    runs-on: ubuntu-latest
+    
+    steps:
+      - uses: actions/checkout@v3
+      
+      - name: Deploy to Railway
+        run: |
+          npm install -g @railway/cli
+          railway up \
+            --service ${{ secrets.RAILWAY_SERVICE_NAME }} \
+            --workdir ai-doubt-solver-server-prefilled/ai-doubt-solver-server
+        env:
+          RAILWAY_TOKEN: ${{ secrets.RAILWAY_TOKEN }}
+      
+      - name: Deployment Notification
+        if: success()
+        run: echo "✅ Backend deployed to Railway successfully!"
+      
+      - name: Deployment Failed
+        if: failure()
+        run: echo "❌ Backend deployment failed! Check Railway logs"

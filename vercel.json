@@ -1,0 +1,4 @@
+{
+  "buildCommand": "cd ai-doubt-solver-client-prefilled && npm install && npm run build",
+  "outputDirectory": "ai-doubt-solver-client-prefilled/dist"
+}
